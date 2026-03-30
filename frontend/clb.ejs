@@ -1,0 +1,1234 @@
+<%- include('partials/Header') %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Câu lạc bộ - CLB Connect</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+            color: #1a2639;
+            line-height: 1.6;
+        }
+
+        /* Header Styles (giống trang home) */
+        .newspaper-header {
+            background: white;
+            border-bottom: 3px solid #c53030;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-top {
+            background: linear-gradient(135deg, #1a2639 0%, #2d3748 100%);
+            color: white;
+            padding: 8px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+        }
+
+        .header-top-left span {
+            margin-right: 24px;
+        }
+
+        .header-top-right i {
+            margin-left: 16px;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .header-top-right i:hover {
+            color: #c53030;
+        }
+
+        .header-main {
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 800;
+            color: #c53030;
+            letter-spacing: -1px;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #1a2639;
+            font-size: 14px;
+            font-weight: 400;
+            margin-left: 8px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .edition {
+            border-left: 2px solid #e2e8f0;
+            padding-left: 20px;
+            font-size: 14px;
+            color: #4a5568;
+        }
+
+        /* Auth Buttons */
+        .auth-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-login {
+            background: #c53030;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-login:hover {
+            background: #9b2c2c;
+            transform: translateY(-2px);
+        }
+
+        .btn-register {
+            background: transparent;
+            color: #c53030;
+            border: 2px solid #c53030;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-register:hover {
+            background: #c53030;
+            color: white;
+        }
+
+        /* User Info */
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: #f1f5f9;
+            padding: 8px 16px 8px 20px;
+            border-radius: 40px;
+            transition: all 0.2s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .user-info:hover {
+            background: #e2e8f0;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: #c53030;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+        }
+
+        .user-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 10px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            min-width: 220px;
+            display: none;
+            z-index: 1000;
+        }
+
+        .user-dropdown.show {
+            display: block;
+        }
+
+        .dropdown-item {
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #1a2639;
+            text-decoration: none;
+            transition: background 0.2s;
+            cursor: pointer;
+        }
+
+        .dropdown-item:hover {
+            background: #f1f5f9;
+        }
+
+        .dropdown-item i {
+            width: 20px;
+            color: #c53030;
+        }
+
+        .dropdown-divider {
+            height: 1px;
+            background: #e2e8f0;
+            margin: 8px 0;
+        }
+
+        /* Navigation */
+        .nav-bar {
+            background: white;
+            padding: 0 40px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+        }
+
+        .nav-links li {
+            padding: 16px 0;
+            font-weight: 500;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .nav-links li:hover,
+        .nav-links li.active {
+            color: #c53030;
+            border-bottom-color: #c53030;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        /* Page Header */
+        .page-header {
+            margin-bottom: 30px;
+        }
+
+        .page-header h1 {
+            font-size: 36px;
+            font-family: 'Playfair Display', serif;
+            color: #1a2639;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            color: #64748b;
+            font-size: 16px;
+        }
+
+        /* Search & Filter */
+        .search-filter-section {
+            background: white;
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .search-box {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .search-input {
+            flex: 1;
+            position: relative;
+        }
+
+        .search-input i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #c53030;
+        }
+
+        .search-input input {
+            width: 100%;
+            padding: 14px 20px 14px 50px;
+            border: 2px solid #e2e8f0;
+            border-radius: 50px;
+            font-size: 15px;
+            transition: all 0.2s;
+        }
+
+        .search-input input:focus {
+            outline: none;
+            border-color: #c53030;
+        }
+
+        .category-filter {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .category-chip {
+            padding: 8px 20px;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            border-radius: 40px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .category-chip:hover,
+        .category-chip.active {
+            background: #c53030;
+            color: white;
+            border-color: #c53030;
+        }
+
+        /* Clubs Grid */
+        .clubs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .club-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .club-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 30px rgba(0,0,0,0.1);
+        }
+
+        .club-cover {
+            height: 160px;
+            background: linear-gradient(135deg, #c53030 0%, #9b2c2c 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .club-cover i {
+            font-size: 60px;
+            color: rgba(255,255,255,0.3);
+        }
+
+        .club-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(0,0,0,0.6);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .club-info {
+            padding: 20px;
+        }
+
+        .club-name {
+            font-size: 22px;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+            color: #1a2639;
+            margin-bottom: 8px;
+        }
+
+        .club-stats {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 15px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .club-stats span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .club-description {
+            color: #4a5568;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .club-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .club-members {
+            color: #64748b;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-join {
+            background: #c53030;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-join:hover {
+            background: #9b2c2c;
+            transform: scale(1.05);
+        }
+
+        .btn-joined {
+            background: #10b981;
+            cursor: default;
+        }
+
+        .btn-joined:hover {
+            background: #10b981;
+            transform: none;
+        }
+
+        .btn-pending {
+            background: #f59e0b;
+            cursor: default;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 30px;
+            max-width: 800px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #c53030 0%, #9b2c2c 100%);
+            padding: 30px;
+            color: white;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 28px;
+            cursor: pointer;
+            color: white;
+            transition: transform 0.2s;
+        }
+
+        .modal-close:hover {
+            transform: rotate(90deg);
+        }
+
+        .modal-header h2 {
+            font-size: 28px;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 10px;
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .club-detail-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 20px;
+        }
+
+        .detail-stat {
+            text-align: center;
+        }
+
+        .detail-stat i {
+            font-size: 24px;
+            color: #c53030;
+            margin-bottom: 8px;
+        }
+
+        .detail-stat .stat-number {
+            font-size: 24px;
+            font-weight: 700;
+            display: block;
+        }
+
+        .detail-stat .stat-label {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .club-description-full {
+            margin-bottom: 25px;
+            line-height: 1.8;
+            color: #4a5568;
+        }
+
+        .club-members-list {
+            margin-top: 25px;
+        }
+
+        .club-members-list h4 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .member-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px;
+            background: #f8fafc;
+            border-radius: 12px;
+        }
+
+        .member-avatar {
+            width: 40px;
+            height: 40px;
+            background: #c53030;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+        }
+
+        .member-info {
+            flex: 1;
+        }
+
+        .member-name {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .member-role {
+            font-size: 11px;
+            color: #c53030;
+        }
+
+        .modal-footer {
+            padding: 20px 30px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1a2639;
+            color: white;
+            margin-top: 60px;
+        }
+
+        .footer-main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px 40px;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 40px;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 800;
+            color: #c53030;
+            margin-bottom: 20px;
+        }
+
+        .footer-about {
+            color: #a0aec0;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .footer-social a:hover {
+            background: #c53030;
+        }
+
+        .footer-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            position: relative;
+        }
+
+        .footer-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: #c53030;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #a0aec0;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: #c53030;
+        }
+
+        .footer-contact p {
+            color: #a0aec0;
+            font-size: 14px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-contact i {
+            width: 20px;
+            color: #c53030;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #2d3748;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px;
+            background: white;
+            border-radius: 24px;
+        }
+
+        .no-results i {
+            font-size: 64px;
+            color: #cbd5e1;
+            margin-bottom: 20px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .header-main {
+                flex-direction: column;
+                gap: 16px;
+            }
+            .logo-section {
+                flex-direction: column;
+                text-align: center;
+            }
+            .edition {
+                border-left: none;
+                padding-left: 0;
+            }
+            .nav-links {
+                gap: 16px;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            .clubs-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-main {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .footer-title::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+    </style>
+</head>
+<body>
+
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="page-header">
+            <h1>Câu lạc bộ sinh viên</h1>
+            <p>Khám phá và tham gia các câu lạc bộ phù hợp với đam mê của bạn</p>
+        </div>
+
+        <!-- Search & Filter -->
+        <div class="search-filter-section">
+            <div class="search-box">
+                <div class="search-input">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Tìm kiếm câu lạc bộ...">
+                </div>
+            </div>
+            <div class="category-filter" id="categoryFilter">
+                <div class="category-chip active" data-category="all">Tất cả</div>
+                <div class="category-chip" data-category="Công nghệ">💻 Công nghệ</div>
+                <div class="category-chip" data-category="Nghệ thuật">🎨 Nghệ thuật</div>
+                <div class="category-chip" data-category="Thể thao">⚽ Thể thao</div>
+                <div class="category-chip" data-category="Tình nguyện">🤝 Tình nguyện</div>
+                <div class="category-chip" data-category="Học thuật">📚 Học thuật</div>
+            </div>
+        </div>
+
+        <!-- Clubs Grid -->
+        <div id="clubsGrid" class="clubs-grid">
+            <!-- Clubs will be loaded here -->
+        </div>
+
+        <!-- Loading -->
+        <div id="loading" class="loading" style="display: none;">
+            <i class="fas fa-spinner fa-spin"></i> Đang tải...
+        </div>
+    </div>
+
+    <!-- Club Detail Modal -->
+    <div id="clubModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="modal-close" onclick="closeModal()">&times;</span>
+                <h2 id="modalClubName"></h2>
+                <p id="modalClubCategory"></p>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Dynamic content -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn-join" id="modalJoinBtn" onclick="joinClubFromModal()">Tham gia CLB</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:5000/api';
+        let currentUser = null;
+        let clubsData = [];
+        let userMemberships = [];
+
+        // ================= CLUB DATA =================
+        const demoClubs = [
+            {
+                id: 1,
+                name: "CLB Tin học",
+                category: "Công nghệ",
+                description: "Nơi hội tụ những đam mê công nghệ thông tin, lập trình, AI và các xu hướng công nghệ mới. CLB tổ chức các buổi workshop, hội thảo và dự án thực tế.",
+                fullDescription: "CLB Tin học được thành lập năm 2015, là một trong những câu lạc bộ lâu đời nhất trường. Với hơn 200 thành viên, CLB đã tổ chức nhiều sự kiện lớn như Hackathon, Tech Talk, và các khóa đào tạo lập trình miễn phí. Mục tiêu của CLB là tạo ra môi trường học tập và nghiên cứu công nghệ hiệu quả cho sinh viên.",
+                memberCount: 234,
+                avatar: "IT",
+                coverIcon: "fa-laptop-code",
+                events: 45,
+                achievements: "Đạt giải Nhất cuộc thi Olympic Tin học 2024",
+                leaders: [
+                    { name: "Nguyễn Văn A", role: "Chủ nhiệm", avatar: "NA" },
+                    { name: "Trần Thị B", role: "Phó chủ nhiệm", avatar: "TB" }
+                ]
+            },
+            {
+                id: 2,
+                name: "CLB Âm nhạc",
+                category: "Nghệ thuật",
+                description: "Nơi đam mê âm nhạc được thăng hoa. CLB tổ chức các đêm nhạc, dạy nhạc cụ và tạo sân chơi cho các tài năng âm nhạc.",
+                fullDescription: "CLB Âm nhạc là điểm hẹn của những tâm hồn yêu âm nhạc. Với các hoạt động như dạy guitar, piano, tổ chức đêm nhạc GACOUSTIC, CLB đã trở thành nơi ươm mầm nhiều tài năng âm nhạc trẻ.",
+                memberCount: 156,
+                avatar: "AN",
+                coverIcon: "fa-music",
+                events: 28,
+                achievements: "Tổ chức thành công 5 mùa GACOUSTIC",
+                leaders: [
+                    { name: "Lê Văn C", role: "Chủ nhiệm", avatar: "LC" },
+                    { name: "Phạm Thị D", role: "Phó chủ nhiệm", avatar: "PD" }
+                ]
+            },
+            {
+                id: 3,
+                name: "CLB Tình nguyện",
+                category: "Tình nguyện",
+                description: "Chung tay vì cộng đồng, tổ chức các chiến dịch tình nguyện, hiến máu nhân đạo và hỗ trợ trẻ em vùng cao.",
+                fullDescription: "Với phương châm 'Sống là cho', CLB Tình nguyện đã thực hiện nhiều chương trình ý nghĩa như Mùa hè xanh, Xuân tình nguyện, hiến máu cứu người. CLB luôn chào đón những trái tim nhiệt huyết.",
+                memberCount: 312,
+                avatar: "TN",
+                coverIcon: "fa-hand-holding-heart",
+                events: 52,
+                achievements: "Được tặng bằng khen của Thành đoàn Hà Nội",
+                leaders: [
+                    { name: "Hoàng Văn E", role: "Chủ nhiệm", avatar: "HE" },
+                    { name: "Ngô Thị F", role: "Phó chủ nhiệm", avatar: "NF" }
+                ]
+            },
+            {
+                id: 4,
+                name: "CLB Thể thao",
+                category: "Thể thao",
+                description: "Nơi rèn luyện sức khỏe và giao lưu thể thao với các bộ môn: bóng đá, bóng rổ, cầu lông, bơi lội.",
+                fullDescription: "CLB Thể thao là sân chơi lành mạnh cho những người yêu vận động. CLB tổ chức các giải đấu nội bộ, tham gia giải thể thao sinh viên và thường xuyên có các buổi tập luyện.",
+                memberCount: 189,
+                avatar: "TT",
+                coverIcon: "fa-futbol",
+                events: 35,
+                achievements: "Vô địch giải bóng đá sinh viên 2025",
+                leaders: [
+                    { name: "Đỗ Văn G", role: "Chủ nhiệm", avatar: "DG" },
+                    { name: "Vũ Thị H", role: "Phó chủ nhiệm", avatar: "VH" }
+                ]
+            },
+            {
+                id: 5,
+                name: "CLB Tiếng Anh",
+                category: "Học thuật",
+                description: "Nâng cao kỹ năng tiếng Anh qua các buổi speaking club, debate và giao lưu với giáo viên nước ngoài.",
+                fullDescription: "CLB Tiếng Anh (E4E) là nơi giúp sinh viên tự tin sử dụng tiếng Anh. Với các hoạt động đa dạng như English Speaking Club, Debate Contest, và các buổi giao lưu với giáo viên bản xứ.",
+                memberCount: 278,
+                avatar: "TA",
+                coverIcon: "fa-language",
+                events: 40,
+                achievements: "Tổ chức thành công cuộc thi hùng biện tiếng Anh",
+                leaders: [
+                    { name: "Nguyễn Thị I", role: "Chủ nhiệm", avatar: "NI" },
+                    { name: "Trần Văn K", role: "Phó chủ nhiệm", avatar: "TK" }
+                ]
+            },
+            {
+                id: 6,
+                name: "CLB Robot",
+                category: "Công nghệ",
+                description: "Nghiên cứu và chế tạo robot, tham gia các cuộc thi robot trong và ngoài nước.",
+                fullDescription: "CLB Robot là nơi các kỹ sư tương lai thỏa sức sáng tạo với robot. CLB tham gia các cuộc thi Robocon, tổ chức các buổi training về Arduino, Raspberry Pi và IoT.",
+                memberCount: 98,
+                avatar: "RB",
+                coverIcon: "fa-robot",
+                events: 22,
+                achievements: "Giải Ba Robocon 2025",
+                leaders: [
+                    { name: "Phạm Văn L", role: "Chủ nhiệm", avatar: "PL" },
+                    { name: "Lý Thị M", role: "Phó chủ nhiệm", avatar: "LM" }
+                ]
+            }
+        ];
+
+        // ================= AUTH UI =================
+        function renderAuthSection() {
+            const authSection = document.getElementById('authSection');
+            if (currentUser) {
+                authSection.innerHTML = `
+                    <div class="user-info" id="userInfo">
+                        <span>Xin chào, <strong>${currentUser.full_name}</strong></span>
+                        <div class="user-avatar">${currentUser.full_name.charAt(0).toUpperCase()}</div>
+                        <div class="user-dropdown" id="userDropdown">
+                            <div class="dropdown-item" id="viewProfile"><i class="fas fa-user-circle"></i> Thông tin cá nhân</div>
+                            <div class="dropdown-divider"></div>
+                            <div class="dropdown-item" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Đăng xuất</div>
+                        </div>
+                    </div>
+                `;
+                setupUserDropdown();
+            } else {
+                authSection.innerHTML = `
+                    <div class="auth-buttons">
+                        <a href="/login" class="btn-login"><i class="fas fa-sign-in-alt"></i> Đăng nhập</a>
+                        <a href="/login?tab=register" class="btn-register"><i class="fas fa-user-plus"></i> Đăng ký</a>
+                    </div>
+                `;
+            }
+        }
+
+        function setupUserDropdown() {
+            const userInfo = document.getElementById('userInfo');
+            const dropdown = document.getElementById('userDropdown');
+            if (userInfo) {
+                userInfo.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    dropdown.classList.toggle('show');
+                });
+            }
+            document.getElementById('logoutBtn')?.addEventListener('click', logout);
+            document.getElementById('viewProfile')?.addEventListener('click', () => {
+                alert('Thông tin cá nhân:\n' + JSON.stringify(currentUser, null, 2));
+            });
+            document.addEventListener('click', () => dropdown?.classList.remove('show'));
+        }
+
+        function checkAuth() {
+            const userStr = localStorage.getItem('user');
+            if (userStr) {
+                try {
+                    currentUser = JSON.parse(userStr);
+                    loadUserMemberships();
+                } catch(e) { currentUser = null; }
+            }
+            renderAuthSection();
+        }
+
+        async function logout() {
+            localStorage.removeItem('user');
+            currentUser = null;
+            renderAuthSection();
+            renderClubs();
+            showMessage('Đã đăng xuất!', 'success');
+        }
+
+        function loadUserMemberships() {
+            // Load from localStorage or API
+            const saved = localStorage.getItem('user_memberships');
+            if (saved) {
+                userMemberships = JSON.parse(saved);
+            }
+        }
+
+        function saveMembership(clubId) {
+            if (!userMemberships.includes(clubId)) {
+                userMemberships.push(clubId);
+                localStorage.setItem('user_memberships', JSON.stringify(userMemberships));
+            }
+        }
+
+        function isMember(clubId) {
+            return userMemberships.includes(clubId);
+        }
+
+        // ================= RENDER CLUBS =================
+        function renderClubs() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const activeCategory = document.querySelector('.category-chip.active')?.dataset.category || 'all';
+            
+            let filtered = demoClubs.filter(club => {
+                const matchSearch = club.name.toLowerCase().includes(searchTerm) || 
+                                   club.description.toLowerCase().includes(searchTerm);
+                const matchCategory = activeCategory === 'all' || club.category === activeCategory;
+                return matchSearch && matchCategory;
+            });
+
+            const grid = document.getElementById('clubsGrid');
+            
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="no-results">
+                        <i class="fas fa-search"></i>
+                        <h3>Không tìm thấy câu lạc bộ</h3>
+                        <p>Thử tìm kiếm với từ khóa khác nhé!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(club => `
+                <div class="club-card" onclick="showClubDetail(${club.id})">
+                    <div class="club-cover">
+                        <i class="fas ${club.coverIcon}"></i>
+                        <div class="club-badge">${club.category}</div>
+                    </div>
+                    <div class="club-info">
+                        <h3 class="club-name">${club.name}</h3>
+                        <div class="club-stats">
+                            <span><i class="fas fa-users"></i> ${club.memberCount} thành viên</span>
+                            <span><i class="fas fa-calendar-alt"></i> ${club.events} sự kiện</span>
+                        </div>
+                        <p class="club-description">${club.description}</p>
+                        <div class="club-footer">
+                            <span class="club-members"><i class="fas fa-crown"></i> ${club.leaders[0]?.name || 'Đang cập nhật'}</span>
+                            <button class="btn-join ${isMember(club.id) ? 'btn-joined' : ''}" onclick="event.stopPropagation(); joinClub(${club.id})">
+                                ${isMember(club.id) ? '<i class="fas fa-check"></i> Đã tham gia' : '<i class="fas fa-plus"></i> Tham gia'}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ================= CLUB DETAIL =================
+        let currentClub = null;
+
+        function showClubDetail(clubId) {
+            currentClub = demoClubs.find(c => c.id === clubId);
+            if (!currentClub) return;
+
+            document.getElementById('modalClubName').textContent = currentClub.name;
+            document.getElementById('modalClubCategory').innerHTML = `<i class="fas fa-tag"></i> ${currentClub.category}`;
+            
+            const modalBody = document.getElementById('modalBody');
+            modalBody.innerHTML = `
+                <div class="club-detail-stats">
+                    <div class="detail-stat">
+                        <i class="fas fa-users"></i>
+                        <span class="stat-number">${currentClub.memberCount}</span>
+                        <span class="stat-label">Thành viên</span>
+                    </div>
+                    <div class="detail-stat">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span class="stat-number">${currentClub.events}</span>
+                        <span class="stat-label">Sự kiện</span>
+                    </div>
+                    <div class="detail-stat">
+                        <i class="fas fa-trophy"></i>
+                        <span class="stat-number">${currentClub.achievements.split(' ')[0] || 'Nhiều'}</span>
+                        <span class="stat-label">Thành tựu</span>
+                    </div>
+                </div>
+                
+                <div class="club-description-full">
+                    <h4><i class="fas fa-info-circle"></i> Giới thiệu</h4>
+                    <p>${currentClub.fullDescription}</p>
+                </div>
+                
+                <div class="club-members-list">
+                    <h4><i class="fas fa-crown"></i> Ban chủ nhiệm</h4>
+                    <div class="members-grid">
+                        ${currentClub.leaders.map(leader => `
+                            <div class="member-item">
+                                <div class="member-avatar">${leader.avatar}</div>
+                                <div class="member-info">
+                                    <div class="member-name">${leader.name}</div>
+                                    <div class="member-role">${leader.role}</div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                
+                <div class="club-members-list">
+                    <h4><i class="fas fa-award"></i> Thành tựu nổi bật</h4>
+                    <p style="color:#4a5568; margin-top:10px;">🏆 ${currentClub.achievements}</p>
+                </div>
+            `;
+            
+            const joinBtn = document.getElementById('modalJoinBtn');
+            if (isMember(currentClub.id)) {
+                joinBtn.textContent = '✓ Đã tham gia';
+                joinBtn.classList.add('btn-joined');
+                joinBtn.disabled = true;
+            } else {
+                joinBtn.textContent = 'Tham gia CLB';
+                joinBtn.classList.remove('btn-joined');
+                joinBtn.disabled = false;
+            }
+            
+            document.getElementById('clubModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('clubModal').classList.remove('active');
+            currentClub = null;
+        }
+
+        function joinClub(clubId) {
+            if (!currentUser) {
+                showMessage('Vui lòng đăng nhập để tham gia CLB!', 'warning');
+                window.location.href = '/login';
+                return;
+            }
+            
+            const club = demoClubs.find(c => c.id === clubId);
+            if (isMember(clubId)) {
+                showMessage(`Bạn đã là thành viên của ${club.name} rồi!`, 'info');
+                return;
+            }
+            
+            saveMembership(clubId);
+            renderClubs();
+            if (currentClub && currentClub.id === clubId) {
+                const joinBtn = document.getElementById('modalJoinBtn');
+                joinBtn.textContent = '✓ Đã tham gia';
+                joinBtn.classList.add('btn-joined');
+                joinBtn.disabled = true;
+            }
+            showMessage(`Đã gửi yêu cầu tham gia ${club.name}!`, 'success');
+        }
+
+        function joinClubFromModal() {
+            if (currentClub) {
+                joinClub(currentClub.id);
+            }
+        }
+
+        function showMessage(message, type) {
+            const msgDiv = document.createElement('div');
+            msgDiv.textContent = message;
+            msgDiv.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 12px 24px;
+                background: ${type === 'success' ? '#10b981' : type === 'warning' ? '#f59e0b' : '#3b82f6'};
+                color: white;
+                border-radius: 8px;
+                z-index: 9999;
+                animation: slideIn 0.3s ease;
+            `;
+            document.body.appendChild(msgDiv);
+            setTimeout(() => msgDiv.remove(), 3000);
+        }
+
+        function navigateTo(path) {
+            window.location.href = path;
+        }
+
+        // ================= INIT =================
+        function init() {
+            document.getElementById('currentDate').textContent = new Date().toLocaleDateString('vi-VN', { weekday: 'long', year: 'numeric', month: 'numeric', day: 'numeric' });
+            
+            checkAuth();
+            renderClubs();
+            
+            document.getElementById('searchInput').addEventListener('input', renderClubs);
+            document.querySelectorAll('.category-chip').forEach(chip => {
+                chip.addEventListener('click', () => {
+                    document.querySelectorAll('.category-chip').forEach(c => c.classList.remove('active'));
+                    chip.classList.add('active');
+                    renderClubs();
+                });
+            });
+            
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeModal();
+            });
+        }
+
+        init();
+    </script>
+</body>
+</html>
+<%- include('partials/Footer') %>
